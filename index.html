@@ -44,7 +44,7 @@
     site: 'datadoghq.com',
     service: 'safetrip',
     env: 'prod',
-    version: '1.0.0',
+    version: '1.0.1',
     sessionSampleRate: 100,
     sessionReplaySampleRate: 0,
     trackResources: true,
@@ -10192,6 +10192,13 @@ out center tags 80;`;
     }
   }
 
+  // Recent-searches DOM refs hoisted here so applyTranslations() below —
+  // which calls renderRecentSearches via its "update translated UI" sweep —
+  // doesn't hit a TDZ on the original declarations further down.
+  const recentSearchesSection = document.getElementById("recentSearchesSection");
+  const recentListEl = document.getElementById("recentList");
+  const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
   // Initial language application (after DOM is fully wired).
   applyTranslations();
 
@@ -10537,11 +10544,11 @@ out center tags 80;`;
   }
 
   // --- Recent searches history ---
+  // Note: recentSearchesSection / recentListEl / clearHistoryBtn are declared
+  // earlier (before applyTranslations) because applyTranslations →
+  // renderRecentSearches would otherwise hit a TDZ ReferenceError.
   const HISTORY_KEY = "safetrip_history";
   const HISTORY_LIMIT = 5;
-  const recentSearchesSection = document.getElementById("recentSearchesSection");
-  const recentListEl = document.getElementById("recentList");
-  const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 
   function loadSearchHistory() {
     try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
