@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="referrer" content="no-referrer" />
 <meta name="theme-color" content="#2563eb" />
 <meta name="description" content="Analyze travel destination safety with AI. Get risk maps, emergency phrases, and safety reports." />
 <meta name="keywords" content="travel safety, AI, risk map, travel insurance, emergency phrases, embassy, SOS" />
@@ -6515,12 +6514,11 @@
   applyTheme(currentTheme);
 
   const map = L.map("map").setView([20, 0], 2);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    subdomains: "abc",
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     crossOrigin: true,
-    referrerPolicy: "no-referrer",
+    referrerPolicy: "strict-origin-when-cross-origin",
   }).addTo(map);
 
   let legendDiv = null;

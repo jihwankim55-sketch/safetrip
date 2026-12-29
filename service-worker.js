@@ -1,6 +1,6 @@
 // SafeTrip service worker — offline-first app shell.
 // Bump CACHE_VERSION whenever app shell files change so old caches get purged.
-const CACHE_VERSION = "v43";
+const CACHE_VERSION = "v44";
 const CACHE_NAME = `safetrip-shell-${CACHE_VERSION}`;
 
 // Offline emergency info caching strategy:
@@ -74,7 +74,8 @@ self.addEventListener("fetch", (event) => {
   if (url.hostname === "api.anthropic.com") return;
 
   // Map tiles are too numerous/dynamic to precache. Let the browser handle them.
-  if (url.hostname.endsWith(".tile.openstreetmap.org")) return;
+  // Match both the apex host (tile.openstreetmap.org) and any subdomain form.
+  if (url.hostname === "tile.openstreetmap.org" || url.hostname.endsWith(".tile.openstreetmap.org")) return;
 
   // Network-first for navigations: get the freshest HTML when online, fall back to cached shell offline.
   const isNavigation =
