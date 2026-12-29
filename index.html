@@ -304,6 +304,17 @@
 
   #map { grid-area: map; height: 100%; }
 
+  /* Dark-mode map tiles: invert the tile pane only, leaving marker / overlay /
+     popup panes untouched so our risk circles and markers keep their colors. */
+  body.dark .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+  }
+  body.dark .leaflet-control-attribution {
+    background: rgba(15, 22, 38, 0.85);
+    color: #cbd5e1;
+  }
+  body.dark .leaflet-control-attribution a { color: #93c5fd; }
+
   .legend {
     background: white;
     padding: 10px 14px;
@@ -6504,10 +6515,10 @@
   applyTheme(currentTheme);
 
   const map = L.map("map").setView([20, 0], 2);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: "abc",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     crossOrigin: true,
     referrerPolicy: "no-referrer",
   }).addTo(map);
