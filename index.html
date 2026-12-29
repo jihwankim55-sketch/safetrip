@@ -36,6 +36,22 @@
   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
   crossorigin=""
 />
+<script src="https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js" type="text/javascript" crossorigin></script>
+<script>
+  window.DD_RUM && window.DD_RUM.init({
+    applicationId: '23b2f145-280f-4008-b453-07ff72ccfc19',
+    clientToken: 'pub078d7ba5efcfdf4ccfe037912c67099a',
+    site: 'datadoghq.com',
+    service: 'safetrip',
+    env: 'prod',
+    version: '1.0.0',
+    sessionSampleRate: 100,
+    sessionReplaySampleRate: 0,
+    trackResources: true,
+    trackUserInteractions: true,
+    trackLongTasks: true
+  });
+</script>
 <script src="https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
